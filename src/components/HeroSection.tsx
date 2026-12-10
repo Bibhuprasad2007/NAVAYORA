@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Code2, Globe2, Sparkles } from 'lucide-react';
+import { OrbitalSphere3D } from './OrbitalSphere3D';
 
 interface HeroSectionProps {
   onStartProject: () => void;
@@ -10,7 +11,6 @@ interface HeroSectionProps {
 export function HeroSection({ onStartProject, onExploreWork }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -23,16 +23,16 @@ export function HeroSection({ onStartProject, onExploreWork }: HeroSectionProps)
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-white/[0.06] pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
+      className="relative overflow-hidden border-b border-[#E2E8F0] dark:border-white/[0.06] pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 transition-colors duration-200"
     >
       {/* Subtle architectural background glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.18)_0%,rgba(59,130,246,0.10)_42%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.11)_0%,rgba(37,99,235,0.07)_42%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(139,92,246,0.18)_0%,rgba(59,130,246,0.10)_42%,transparent_72%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-160px] left-[-12%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_68%)] blur-3xl"
+        className="pointer-events-none absolute bottom-[-160px] left-[-12%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.08)_0%,transparent_68%)] dark:bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_68%)] blur-3xl"
       />
 
       <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
@@ -43,18 +43,22 @@ export function HeroSection({ onStartProject, onExploreWork }: HeroSectionProps)
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7"
         >
-          <p className="text-xs sm:text-sm font-medium tracking-wide text-[#A1A1AA]">
-            Web Design &amp; Development <span aria-hidden="true" className="mx-2 text-white/25">·</span> Serving India &amp; USA
+          <p className="text-xs sm:text-sm font-medium tracking-wide text-[#64748B] dark:text-[#A1A1AA]">
+            Web Design &amp; Development{' '}
+            <span aria-hidden="true" className="mx-2 text-[#CBD5E1] dark:text-white/25">
+              ·
+            </span>{' '}
+            Serving India &amp; USA
           </p>
 
-          <h1 className="mt-4 font-display text-[clamp(2.2rem,3.85vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-white">
+          <h1 className="mt-4 font-display text-[clamp(2.2rem,3.85vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-[#111827] dark:text-white">
             Building Digital Experiences That{' '}
-            <span className="bg-gradient-to-r from-[#8B5CF6] via-[#A78BFA] to-[#3B82F6] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#7C3AED] via-[#6D28D9] to-[#2563EB] dark:from-[#8B5CF6] dark:via-[#A78BFA] dark:to-[#3B82F6] bg-clip-text text-transparent">
               Move Businesses Forward.
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#A1A1AA]">
+          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#64748B] dark:text-[#A1A1AA]">
             We design and develop powerful websites that help brands stand out, connect with customers, and grow in the digital world.
           </p>
 
@@ -62,7 +66,7 @@ export function HeroSection({ onStartProject, onExploreWork }: HeroSectionProps)
             <button
               type="button"
               onClick={onStartProject}
-              className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_0_32px_-8px_rgba(139,92,246,0.6)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080810]"
+              className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#2563EB] dark:from-[#8B5CF6] dark:to-[#3B82F6] px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_-10px_rgba(124,58,237,0.45)] dark:shadow-[0_0_32px_-8px_rgba(139,92,246,0.6)] transition-all duration-200 hover:brightness-110 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] dark:focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] dark:focus-visible:ring-offset-[#080810]"
             >
               <span>Start a Project</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -71,31 +75,35 @@ export function HeroSection({ onStartProject, onExploreWork }: HeroSectionProps)
             <button
               type="button"
               onClick={onExploreWork}
-              className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/15 bg-[#11111C] px-6 py-3 text-sm sm:text-base font-medium text-white transition-all duration-200 hover:border-[#8B5CF6]/60 hover:bg-[#161625] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-[#CBD5E1] bg-white px-6 py-3 text-sm sm:text-base font-medium text-[#111827] shadow-xs transition-all duration-200 hover:border-[#7C3AED]/60 hover:bg-[#F1F5F9] dark:border-white/15 dark:bg-[#11111C] dark:text-white dark:shadow-none dark:hover:border-[#8B5CF6]/60 dark:hover:bg-[#161625] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:focus-visible:ring-[#3B82F6]"
             >
               Explore Our Work
             </button>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.08] pt-6 text-sm text-[#A1A1AA]">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#E2E8F0] dark:border-white/[0.08] pt-6 text-sm text-[#64748B] dark:text-[#A1A1AA]">
             <div className="flex items-center gap-2 whitespace-nowrap">
-              <Sparkles className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 text-[#7C3AED] dark:text-[#8B5CF6]" aria-hidden="true" />
               <span>Creative Design</span>
             </div>
-            <span aria-hidden="true" className="hidden sm:inline text-white/20">·</span>
+            <span aria-hidden="true" className="hidden sm:inline text-[#CBD5E1] dark:text-white/20">
+              ·
+            </span>
             <div className="flex items-center gap-2 whitespace-nowrap">
-              <Code2 className="h-4 w-4 text-[#3B82F6]" aria-hidden="true" />
+              <Code2 className="h-4 w-4 text-[#2563EB] dark:text-[#3B82F6]" aria-hidden="true" />
               <span>Modern Development</span>
             </div>
-            <span aria-hidden="true" className="hidden sm:inline text-white/20">·</span>
+            <span aria-hidden="true" className="hidden sm:inline text-[#CBD5E1] dark:text-white/20">
+              ·
+            </span>
             <div className="flex items-center gap-2 whitespace-nowrap">
-              <Globe2 className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+              <Globe2 className="h-4 w-4 text-[#7C3AED] dark:text-[#8B5CF6]" aria-hidden="true" />
               <span>Global Reach</span>
             </div>
           </div>
         </motion.div>
 
-        {/* Right: 3D Orbital Digital Visual with Subtle Parallax */}
+        {/* Right: Animated 3D Orbital Digital Visual with Subtle Parallax */}
         <motion.div
           style={prefersReducedMotion ? undefined : { y: visualParallaxY }}
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
@@ -103,33 +111,7 @@ export function HeroSection({ onStartProject, onExploreWork }: HeroSectionProps)
           transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="relative mx-auto flex w-full max-w-[480px] items-center justify-center lg:col-span-5 lg:max-w-none"
         >
-          <div className="relative aspect-square w-full max-w-[480px] flex items-center justify-center">
-            {/* Ambient rotating orbital rings */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-2 rounded-full border border-[#8B5CF6]/20 animate-orbit-slow"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-9 rounded-full border border-dashed border-[#3B82F6]/25 animate-orbit-reverse"
-            />
-
-            {!heroImgFailed ? (
-              <div className="relative z-10 h-[88%] w-[88%] overflow-hidden rounded-full [mask-image:radial-gradient(circle,black_58%,transparent_98%)]">
-                <img
-                  src="/src/assets/images/hero_orbital_visual_1796885846131.jpg"
-                  alt="Abstract 3D dark obsidian sphere with glowing purple and electric blue orbital rings"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroImgFailed(true)}
-                  className="h-full w-full object-cover scale-[1.06]"
-                />
-              </div>
-            ) : (
-              <div className="relative z-10 flex h-[84%] w-[84%] items-center justify-center rounded-full bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.28)_0%,rgba(59,130,246,0.14)_45%,#080810_85%)]">
-                <div className="h-44 w-44 rounded-full border border-[#8B5CF6]/50 bg-[#11111C]/90 shadow-[0_0_80px_rgba(139,92,246,0.35)]" />
-              </div>
-            )}
-          </div>
+          <OrbitalSphere3D />
         </motion.div>
       </div>
     </section>

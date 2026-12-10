@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Outfit", system-ui, sans-serif;
@@ -10,13 +11,52 @@
   --color-cobalt-accent: #3B82F6;
 }
 
+:root {
+  --nv-bg-main: #F8FAFC;
+  --nv-bg-secondary: #FFFFFF;
+  --nv-bg-muted: #F1F5F9;
+  --nv-bg-card: #FFFFFF;
+  --nv-bg-card-alt: #F8FAFC;
+  --nv-bg-nav: rgba(248, 250, 252, 0.88);
+  --nv-bg-nav-idle: rgba(248, 250, 252, 0.72);
+  --nv-text-primary: #111827;
+  --nv-text-secondary: #64748B;
+  --nv-text-muted: #475569;
+  --nv-border: #E2E8F0;
+  --nv-border-strong: #CBD5E1;
+  --nv-accent-purple: #7C3AED;
+  --nv-accent-blue: #2563EB;
+  --nv-shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --nv-shadow-featured: 0 22px 48px -18px rgba(124, 58, 237, 0.22), 0 4px 14px rgba(37, 99, 235, 0.10);
+}
+
+.dark {
+  --nv-bg-main: #080810;
+  --nv-bg-secondary: #11111C;
+  --nv-bg-muted: rgba(17, 17, 28, 0.4);
+  --nv-bg-card: #11111C;
+  --nv-bg-card-alt: #080810;
+  --nv-bg-nav: rgba(8, 8, 16, 0.85);
+  --nv-bg-nav-idle: rgba(8, 8, 16, 0.60);
+  --nv-text-primary: #FFFFFF;
+  --nv-text-secondary: #A1A1AA;
+  --nv-text-muted: #A1A1AA;
+  --nv-border: rgba(255, 255, 255, 0.10);
+  --nv-border-strong: rgba(255, 255, 255, 0.15);
+  --nv-accent-purple: #8B5CF6;
+  --nv-accent-blue: #3B82F6;
+  --nv-shadow-card: none;
+  --nv-shadow-featured: 0 20px 50px -24px rgba(139, 92, 246, 0.45);
+}
+
 @layer base {
   html {
-    background-color: #080810;
-    color: #ffffff;
+    background-color: var(--nv-bg-main);
+    color: var(--nv-text-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   h1, h2, h3, h4 {
@@ -51,12 +91,74 @@
   animation: orbitReverse 52s linear infinite;
 }
 
+@keyframes orbitSpinCW {
+  from {
+    transform: rotateZ(0deg);
+  }
+  to {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes orbitSpinCCW {
+  from {
+    transform: rotateZ(360deg);
+  }
+  to {
+    transform: rotateZ(0deg);
+  }
+}
+
+@keyframes sphereFloat {
+  0%, 100% {
+    transform: translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes orbitalPrecess {
+  0%, 100% {
+    transform: rotateX(-3deg) rotateY(-5deg);
+  }
+  50% {
+    transform: rotateX(4deg) rotateY(6deg);
+  }
+}
+
+.animate-orbit-cw-fast {
+  animation: orbitSpinCW 16s linear infinite;
+}
+
+.animate-orbit-ccw-med {
+  animation: orbitSpinCCW 22s linear infinite;
+}
+
+.animate-orbit-cw-slow {
+  animation: orbitSpinCW 29s linear infinite;
+}
+
+.animate-sphere-float {
+  animation: sphereFloat 6s ease-in-out infinite;
+}
+
+.animate-orbital-precess {
+  animation: orbitalPrecess 14s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    transition: none;
   }
   .animate-orbit-slow,
-  .animate-orbit-reverse {
+  .animate-orbit-reverse,
+  .animate-orbit-cw-fast,
+  .animate-orbit-ccw-med,
+  .animate-orbit-cw-slow,
+  .animate-sphere-float,
+  .animate-orbital-precess {
     animation: none;
   }
 }

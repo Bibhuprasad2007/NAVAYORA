@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react';
 import { MotionConfig } from 'motion/react';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { WhyUsAndProcessSection } from './components/WhyUsAndProcessSection';
-import { PricingAndTestimonialsSection } from './components/PricingAndTestimonialsSection';
+import { PricingSection } from './components/PricingSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import type { PricingTier } from './data/agencyData';
@@ -39,48 +40,59 @@ export default function App() {
     [scrollToSection]
   );
 
+  const handleRequestConsultation = useCallback(() => {
+    setPreselectedPackage('Free Consultation');
+    setPreselectedService('Custom Web Solution / Not Sure Yet');
+    scrollToSection('contact');
+  }, [scrollToSection]);
+
   const handleClearPreselection = useCallback(() => {
     setPreselectedPackage('');
     setPreselectedService('');
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#080810] text-white">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#8B5CF6] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-        >
-          Skip to main content
-        </a>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-[var(--nv-bg-main)] text-[var(--nv-text-primary)] transition-colors duration-200">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#7C3AED] dark:focus:bg-[#8B5CF6] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          >
+            Skip to main content
+          </a>
 
-        <Navbar onNavigateToContact={() => scrollToSection('contact')} />
+          <Navbar />
 
-        <main id="main-content">
-          <HeroSection
-            onStartProject={() => scrollToSection('contact')}
-            onExploreWork={() => scrollToSection('portfolio')}
-          />
+          <main id="main-content">
+            <HeroSection
+              onStartProject={() => scrollToSection('contact')}
+              onExploreWork={() => scrollToSection('projects')}
+            />
 
-          <AboutSection />
+            <AboutSection />
 
-          <ServicesSection onSelectService={handleSelectService} />
+            <ServicesSection onSelectService={handleSelectService} />
 
-          <PortfolioSection onRequestConcept={handleSelectService} />
+            <PortfolioSection onRequestConcept={handleSelectService} />
 
-          <WhyUsAndProcessSection />
+            <WhyUsAndProcessSection />
 
-          <PricingAndTestimonialsSection onSelectPackage={handleSelectPackage} />
+            <PricingSection
+              onSelectPackage={handleSelectPackage}
+              onRequestConsultation={handleRequestConsultation}
+            />
 
-          <ContactSection
-            preselectedService={preselectedService}
-            preselectedPackage={preselectedPackage}
-            onClearPreselection={handleClearPreselection}
-          />
-        </main>
+            <ContactSection
+              preselectedService={preselectedService}
+              preselectedPackage={preselectedPackage}
+              onClearPreselection={handleClearPreselection}
+            />
+          </main>
 
-        <Footer onSelectService={handleSelectService} />
-      </div>
-    </MotionConfig>
+          <Footer onSelectService={handleSelectService} />
+        </div>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

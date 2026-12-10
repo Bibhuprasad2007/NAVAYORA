@@ -1,86 +1,111 @@
-import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Compass } from 'lucide-react';
+import { AboutGlassBlocks3D } from './AboutGlassBlocks3D';
 
-const PILLARS = [
+const DEFINING_PILLARS = [
   {
-    title: 'Strategy-First Digital Architecture',
-    detail: 'Every layout, hierarchy decision, and user journey is mapped to clear business objectives.',
+    number: '01.',
+    title: 'Design With Purpose',
+    detail:
+      'Every design decision is made to create intuitive experiences, communicate your brand identity, and connect with your audience.',
   },
   {
-    title: 'Performance-Engineered Craft',
-    detail: 'Built with clean semantics, lightweight assets, and responsive precision across every screen.',
+    number: '02.',
+    title: 'Technology That Performs',
+    detail:
+      'We focus on clean development, responsive layouts, and modern technologies to build fast, scalable, and reliable websites.',
   },
   {
-    title: 'India & USA Cross-Border Delivery',
-    detail: 'Structured communication and reliable execution for ambitious teams across regions.',
+    number: '03.',
+    title: 'A Global Perspective',
+    detail:
+      'We work with a global mindset, serving businesses and ambitious ideas across India, the USA, and beyond.',
   },
 ];
 
 export function AboutSection() {
   const prefersReducedMotion = useReducedMotion();
-  const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <section id="about" className="border-b border-white/[0.06] py-20 sm:py-28">
+    <section
+      id="about"
+      className="border-b border-[#E2E8F0] dark:border-white/[0.06] py-20 sm:py-28 transition-colors duration-200"
+    >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-14">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="relative h-full min-h-[280px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11111C]">
-              {!imgFailed ? (
-                <img
-                  src="/src/assets/images/about_abstract_studio_1796885845331.jpg"
-                  alt="Abstract dark glass architectural planes illuminated with subtle purple and electric blue rim light"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full min-h-[300px] w-full flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.2),rgba(17,17,28,1)_70%)] p-8 text-center">
-                  <Compass className="h-10 w-10 text-[#8B5CF6]" aria-hidden="true" />
-                  <p className="font-display text-lg font-semibold text-white">NAVAYORA Studio</p>
-                </div>
-              )}
-            </div>
-          </motion.div>
+          <div className="lg:col-span-5">
+            <AboutGlassBlocks3D />
+          </div>
 
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col justify-center lg:col-span-7"
           >
-            <p className="text-xs sm:text-sm font-medium tracking-wide text-[#A78BFA]">
+            <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.14em] text-[#7C3AED] dark:text-[#A78BFA]">
               About NAVAYORA
             </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              We Turn Ideas Into Digital Experiences.
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#111827] dark:text-white">
+              We Build Digital Experiences That Create Impact.
             </h2>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#A1A1AA]">
-              NAVAYORA is a creative web design and development agency focused on building modern, user-friendly, and performance-driven digital experiences. We combine creativity, technology, and strategy to help businesses establish a powerful online presence.
-            </p>
 
-            <div className="mt-8 divide-y divide-white/[0.08] border-t border-white/[0.08]">
-              {PILLARS.map((pillar) => (
-                <div key={pillar.title} className="py-4 sm:grid sm:grid-cols-12 sm:items-baseline sm:gap-4">
-                  <h3 className="font-display text-base font-semibold text-white sm:col-span-5">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#A1A1AA] sm:col-span-7 sm:mt-0">
-                    {pillar.detail}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-5 space-y-3 text-base leading-relaxed text-[#475569] dark:text-[#A1A1AA]">
+              <p>
+                NAVAYORA is a web design and development agency focused on transforming ideas into meaningful digital experiences.
+              </p>
+              <p>
+                We combine creative design, modern technology, and strategic thinking to build websites that are visually engaging, user-friendly, and built for performance.
+              </p>
+              <p>
+                From startups to growing businesses, we help brands establish a strong digital presence through thoughtful design and reliable development.
+              </p>
+            </div>
+
+            <div className="mt-8">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2563EB] dark:text-[#60A5FA]">
+                What Defines Us
+              </h3>
+              <div className="mt-3 divide-y divide-[#E2E8F0] border-t border-[#E2E8F0] dark:divide-white/[0.08] dark:border-white/[0.08]">
+                {DEFINING_PILLARS.map((pillar) => (
+                  <div key={pillar.title} className="py-4 sm:grid sm:grid-cols-12 sm:items-baseline sm:gap-4">
+                    <h4 className="font-display text-base font-semibold text-[#111827] dark:text-white sm:col-span-5">
+                      <span className="mr-2 font-mono text-sm text-[#7C3AED] dark:text-[#A78BFA]">{pillar.number}</span>
+                      {pillar.title}
+                    </h4>
+                    <p className="mt-1 text-sm leading-relaxed text-[#64748B] dark:text-[#A1A1AA] sm:col-span-7 sm:mt-0">
+                      {pillar.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-12 grid grid-cols-1 gap-6 border-t border-[#E2E8F0] dark:border-white/[0.08] pt-10 md:grid-cols-2 lg:gap-8"
+        >
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-[var(--nv-shadow-card)] dark:border-white/[0.08] dark:bg-[#11111C]/75 dark:shadow-none transition-colors duration-200">
+            <div className="mb-4 h-0.5 w-10 rounded-full bg-[#7C3AED] dark:bg-[#8B5CF6]" />
+            <h3 className="font-display text-xl font-semibold text-[#111827] dark:text-white">Our Mission</h3>
+            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#64748B] dark:text-[#A1A1AA]">
+              To empower businesses with impactful digital experiences that turn ideas into opportunities and help brands grow online.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-[var(--nv-shadow-card)] dark:border-white/[0.08] dark:bg-[#11111C]/75 dark:shadow-none transition-colors duration-200">
+            <div className="mb-4 h-0.5 w-10 rounded-full bg-[#2563EB] dark:bg-[#3B82F6]" />
+            <h3 className="font-display text-xl font-semibold text-[#111827] dark:text-white">Our Approach</h3>
+            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#64748B] dark:text-[#A1A1AA]">
+              We believe great websites are more than just beautiful designs. They should communicate clearly, deliver value, and create meaningful experiences for every visitor.
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

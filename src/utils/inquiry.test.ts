@@ -5,7 +5,7 @@ import {
   filterConceptProjects,
   validateInquiryForm,
 } from './inquiry';
-import { CONCEPT_PROJECTS } from '../data/agencyData';
+import { CONCEPT_PROJECTS, NAVBAR_LINKS, PRICING_TIERS, SERVICES } from '../data/agencyData';
 
 test('validateInquiryForm rejects empty required fields', () => {
   const result = validateInquiryForm({
@@ -60,7 +60,7 @@ test('buildInquiryPayload trims inputs and normalizes optional fields', () => {
       companyName: '   ',
       serviceRequired: 'Website Redesign',
       projectDetails: '  Redesigning our corporate site for better mobile speed and clarity.  ',
-      selectedPackage: 'Professional',
+      selectedPackage: 'Professional Package',
     },
     fixedDate
   );
@@ -70,15 +70,53 @@ test('buildInquiryPayload trims inputs and normalizes optional fields', () => {
     email: 'rohan@example.com',
     companyName: null,
     serviceRequired: 'Website Redesign',
-    selectedPackage: 'Professional',
+    selectedPackage: 'Professional Package',
     projectDetails: 'Redesigning our corporate site for better mobile speed and clarity.',
     submittedAtIso: '2026-12-10T10:00:00.000Z',
   });
 });
 
 test('filterConceptProjects returns all or category-specific concept items', () => {
-  assert.equal(filterConceptProjects(CONCEPT_PROJECTS, 'all').length, 4);
+  assert.equal(filterConceptProjects(CONCEPT_PROJECTS, 'all').length, 10);
   const saasOnly = filterConceptProjects(CONCEPT_PROJECTS, 'saas');
   assert.equal(saasOnly.length, 1);
   assert.equal(saasOnly[0].id, 'modern-saas-website');
+  const fintechOnly = filterConceptProjects(CONCEPT_PROJECTS, 'fintech');
+  assert.equal(fintechOnly.length, 1);
+  assert.equal(fintechOnly[0].id, 'fintech-wealth-dashboard');
+});
+
+test('PRICING_TIERS defines Starter, Professional (recommended), and Custom without fixed monetary figures', () => {
+  assert.equal(PRICING_TIERS.length, 3);
+  assert.deepEqual(
+    PRICING_TIERS.map((t) => t.name),
+    ['Starter Package', 'Professional Package', 'Custom Package']
+  );
+  assert.deepEqual(
+    PRICING_TIERS.map((t) => t.ctaLabel),
+    ['Get Started', 'Choose Professional', 'Discuss Your Project']
+  );
+
+  const recommended = PRICING_TIERS.filter((t) => t.featured);
+  assert.equal(recommended.length, 1);
+  assert.equal(recommended[0].id, 'professional');
+
+  const validServiceTitles = new Set(SERVICES.map((s) => s.title));
+  for (const tier of PRICING_TIERS) {
+    assert.ok(validServiceTitles.has(tier.defaultService));
+    assert.ok(!/[$₹€£]\s*\d/.test(tier.priceDisplay));
+    assert.ok(tier.includes.length >= 6);
+  }
+});
+
+test('NAVBAR_LINKS enforces exact order with Pricing immediately before Contact', () => {
+  assert.deepEqual(NAVBAR_LINKS, [
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Services', href: '#services' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Process', href: '#process' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'Contact', href: '#contact' },
+  ]);
 });

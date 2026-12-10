@@ -7,7 +7,18 @@ export interface ServiceItem {
   iconName: 'Palette' | 'Code2' | 'ShoppingBag' | 'Rocket' | 'Layers' | 'RefreshCw';
 }
 
-export type ConceptCategory = 'all' | 'saas' | 'ecommerce' | 'business' | 'startup';
+export type ConceptCategory =
+  | 'all'
+  | 'luxury'
+  | 'saas'
+  | 'ecommerce'
+  | 'realestate'
+  | 'startup'
+  | 'restaurant'
+  | 'business'
+  | 'fintech'
+  | 'travel'
+  | 'portfolio';
 
 export interface ConceptProject {
   id: string;
@@ -22,13 +33,6 @@ export interface ConceptProject {
   scopeNote: string;
 }
 
-export interface AdvantageItem {
-  id: string;
-  title: string;
-  description: string;
-  iconName: 'Sparkles' | 'Smartphone' | 'Gauge' | 'Users' | 'MessageSquare' | 'ShieldCheck';
-}
-
 export interface ProcessStep {
   step: string;
   title: string;
@@ -40,11 +44,29 @@ export interface PricingTier {
   id: 'starter' | 'professional' | 'custom';
   name: string;
   audience: string;
-  description: string;
+  priceDisplay: string;
+  priceSubtext: string;
+  badge?: string;
   featured?: boolean;
   defaultService: string;
+  ctaLabel: string;
   includes: string[];
 }
+
+export interface NavLinkItem {
+  label: string;
+  href: string;
+}
+
+export const NAVBAR_LINKS: NavLinkItem[] = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Process', href: '#process' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Contact', href: '#contact' },
+];
 
 export interface TestimonialSlot {
   id: string;
@@ -107,19 +129,36 @@ export const SERVICES: ServiceItem[] = [
 
 export const CONCEPT_PROJECTS: ConceptProject[] = [
   {
+    id: 'luxury-business-website',
+    category: 'luxury',
+    categoryLabel: 'Luxury Brand',
+    title: 'Aeterna Bespoke Horology',
+    summary:
+      'A high-contrast black and brushed-gold digital flagship concept showcasing bespoke Swiss-inspired craftsmanship and private commissioning.',
+    imagePath: '/src/assets/images/concept_luxury_business_1796920599769.jpg',
+    imageAlt: 'Concept preview of a black and gold luxury horology website',
+    recommendedService: 'Website Design',
+    highlights: [
+      'Editorial serif typography paired with gold precision accents',
+      'Signature timepiece showcase with bespoke commission flow',
+      'Balanced negative space for an elevated collector experience',
+    ],
+    scopeNote: 'Concept Project — Designed to demonstrate luxury brand digital storytelling.',
+  },
+  {
     id: 'modern-saas-website',
     category: 'saas',
-    categoryLabel: 'SaaS Interface',
-    title: 'Modern SaaS Website',
+    categoryLabel: 'SaaS Platform',
+    title: 'Quantum Cloud Analytics',
     summary:
-      'A dark-mode B2B analytics platform concept balancing dense telemetry dashboards with clear executive storytelling.',
+      'A dark-mode B2B analytics platform concept balancing dense telemetry visualizations with crisp executive product storytelling.',
     imagePath: '/src/assets/images/concept_saas_platform_1796885845445.jpg',
     imageAlt: 'Concept preview of a modern dark-mode SaaS analytics web interface',
     recommendedService: 'UI/UX Design',
     highlights: [
-      'Modular dashboard architecture with clear hierarchy',
-      'Product walkthrough flows built for trial conversion',
-      'Accessible dark-surface contrast and crisp typography',
+      'Modular dashboard architecture with clear metric hierarchy',
+      'Regional analytics breakdowns and conversion trend charts',
+      'Accessible dark-surface contrast and sharp UI typography',
     ],
     scopeNote: 'Concept Project — Designed to showcase enterprise SaaS product presentation.',
   },
@@ -127,91 +166,137 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     id: 'premium-ecommerce-store',
     category: 'ecommerce',
     categoryLabel: 'E-Commerce',
-    title: 'Premium E-commerce Store',
+    title: 'Axis Architectural Hardware',
     summary:
-      'An editorial online storefront concept built for design-forward consumer hardware with tactile product framing.',
+      'An editorial online storefront concept built for design-forward architectural fixtures with tactile finish selection and streamlined bag flows.',
     imagePath: '/src/assets/images/concept_ecommerce_store_1796885847848.jpg',
     imageAlt: 'Concept preview of a luxury minimalist e-commerce storefront',
     recommendedService: 'E-commerce Development',
     highlights: [
-      'Editorial product grid with fast variant inspection',
-      'Streamlined cart and checkout journey',
-      'Mobile-first responsive catalog navigation',
+      'Editorial product grid with instant finish swatch preview',
+      'Streamlined add-to-bag and catalog filtering journey',
+      'Mobile-first responsive product merchandising layout',
     ],
     scopeNote: 'Concept Project — Designed to showcase modern direct-to-consumer retail craft.',
   },
   {
-    id: 'creative-business-website',
-    category: 'business',
-    categoryLabel: 'Creative Business',
-    title: 'Creative Business Website',
+    id: 'real-estate-portal',
+    category: 'realestate',
+    categoryLabel: 'Real Estate',
+    title: 'Aurora Estates Residences',
     summary:
-      'An architectural studio and consulting concept pairing split-grid editorial pacing with crisp service clarity.',
-    imagePath: '/src/assets/images/concept_creative_agency_1796885848870.jpg',
-    imageAlt: 'Concept preview of an architectural creative business website',
-    recommendedService: 'Website Design',
+      'An architectural luxury real estate portal concept featuring twilight property photography, instant search filters, and curated villa listings.',
+    imagePath: '/src/assets/images/concept_real_estate_1796920600253.jpg',
+    imageAlt: 'Concept preview of a modern luxury real estate listing website',
+    recommendedService: 'Website Development',
     highlights: [
-      'Asymmetric editorial layout for studio storytelling',
-      'Clear capability breakdown and project inquiry path',
-      'Balanced monochrome and electric blue accent system',
+      'Integrated property search bar with location and price filters',
+      'High-impact architectural hero with listing spec cards',
+      'Clean inquiry routing for private residence viewings',
     ],
-    scopeNote: 'Concept Project — Designed to showcase service-based brand authority.',
+    scopeNote: 'Concept Project — Designed to showcase premium property discovery UX.',
   },
   {
     id: 'startup-landing-page',
     category: 'startup',
-    categoryLabel: 'Startup Launch',
-    title: 'Startup Landing Page',
+    categoryLabel: 'Tech Startup',
+    title: 'Nova Workflow Platform',
     summary:
-      'A product launch concept tailored for early-stage ventures aiming to communicate value quickly and capture leads.',
+      'A product launch website concept tailored for high-growth tech startups communicating workflow automation value and capturing waitlist demand.',
     imagePath: '/src/assets/images/concept_startup_launch_1796885847316.jpg',
-    imageAlt: 'Concept preview of a modern startup launch landing page',
+    imageAlt: 'Concept preview of a futuristic technology startup landing page',
     recommendedService: 'Landing Page Design',
     highlights: [
-      'Focused above-the-fold value proposition',
-      'Interactive feature grid and structured social proof slots',
-      'High-intent lead capture integrated seamlessly',
+      'Focused above-the-fold value proposition and launch CTA',
+      'Purple-to-blue glowing capability cards and feature grid',
+      'High-intent early access capture integrated seamlessly',
     ],
     scopeNote: 'Concept Project — Designed to showcase high-clarity startup launch architecture.',
   },
-];
-
-export const ADVANTAGES: AdvantageItem[] = [
   {
-    id: 'modern-creative-design',
-    title: 'Modern & Creative Design',
-    description: 'Intentional visual systems built from first principles—never recycled templates.',
-    iconName: 'Sparkles',
+    id: 'fine-dining-restaurant',
+    category: 'restaurant',
+    categoryLabel: 'Fine Dining',
+    title: 'Aurora Gastronomy & Dining',
+    summary:
+      'An atmospheric fine-dining restaurant concept uniting moody culinary photography, seasonal tasting menus, and direct table reservations.',
+    imagePath: '/src/assets/images/concept_restaurant_dining_1796920601433.jpg',
+    imageAlt: 'Concept preview of an upscale fine-dining restaurant website',
+    recommendedService: 'Website Design',
+    highlights: [
+      'Integrated date, time, and party size reservation widget',
+      'Curated tasting menu presentation with course breakdowns',
+      'Warm amber accents tuned for editorial hospitality pacing',
+    ],
+    scopeNote: 'Concept Project — Designed to showcase culinary storytelling and reservation UX.',
   },
   {
-    id: 'responsive-all-devices',
-    title: 'Responsive Across All Devices',
-    description: 'Precision layouts engineered for mobile, tablet, laptop, and wide desktop displays.',
-    iconName: 'Smartphone',
+    id: 'creative-business-website',
+    category: 'business',
+    categoryLabel: 'Creative Agency',
+    title: 'Studio Nexus Editorial',
+    summary:
+      'An architectural creative agency concept pairing monochrome editorial photography with bold Swiss grid structure and electric-blue accents.',
+    imagePath: '/src/assets/images/concept_creative_agency_1796885848870.jpg',
+    imageAlt: 'Concept preview of an architectural creative agency website',
+    recommendedService: 'Website Redesign',
+    highlights: [
+      'Asymmetric editorial grid for bold studio storytelling',
+      'Crisp capability breakdown and structured campaign previews',
+      'Monochrome art direction with sharp blue focal typography',
+    ],
+    scopeNote: 'Concept Project — Designed to showcase creative studio authority.',
   },
   {
-    id: 'performance-focused',
-    title: 'Performance-Focused Development',
-    description: 'Lightweight code, optimized assets, and clean semantics for rapid page loads.',
-    iconName: 'Gauge',
+    id: 'fintech-wealth-dashboard',
+    category: 'fintech',
+    categoryLabel: 'Fintech',
+    title: 'Aether Wealth Interface',
+    summary:
+      'An institutional dark-mode wealth management concept presenting real-time portfolio curves, virtual card controls, and transfer ledgers.',
+    imagePath: '/src/assets/images/concept_fintech_dashboard_1796920601893.jpg',
+    imageAlt: 'Concept preview of a dark-mode fintech banking and wealth dashboard',
+    recommendedService: 'UI/UX Design',
+    highlights: [
+      'High-legibility net worth KPIs and time-series growth chart',
+      'Virtual titanium card controls and transfer activity feed',
+      'Tabular financial alignment engineered for rapid scanning',
+    ],
+    scopeNote: 'Concept Project — Designed to showcase precision financial software design.',
   },
   {
-    id: 'user-centered',
-    title: 'User-Centered Approach',
-    description: 'Every navigation flow and interaction is shaped around real visitor comprehension.',
-    iconName: 'Users',
+    id: 'travel-tourism-platform',
+    category: 'travel',
+    categoryLabel: 'Travel & Tourism',
+    title: 'Terra Nova Coastal Escapes',
+    summary:
+      'A curated luxury travel booking concept showcasing Mediterranean destinations, trip search controls, and boutique coastal villa stays.',
+    imagePath: '/src/assets/images/concept_travel_tourism_1796920602519.jpg',
+    imageAlt: 'Concept preview of a luxury coastal travel and tourism booking website',
+    recommendedService: 'Website Development',
+    highlights: [
+      'Full-bleed destination hero paired with clean search pill',
+      'Boutique villa cards with transparent nightly rate clarity',
+      'Effortless multi-destination itinerary browsing flow',
+    ],
+    scopeNote: 'Concept Project — Designed to showcase aspirational travel booking UX.',
   },
   {
-    id: 'clear-communication',
-    title: 'Clear Communication',
-    description: 'Transparent milestones and responsive collaboration across India and US time zones.',
-    iconName: 'MessageSquare',
-  },
-  {
-    id: 'reliable-support',
-    title: 'Reliable Support',
-    description: 'Structured handoff, documentation, and post-launch maintenance when you need it.',
-    iconName: 'ShieldCheck',
+    id: 'personal-portfolio-showcase',
+    category: 'portfolio',
+    categoryLabel: 'Personal Portfolio',
+    title: 'Arthur Chen Design Monograph',
+    summary:
+      'A minimalist personal portfolio concept built around architectural Swiss typography, monochrome portraiture, and numbered case studies.',
+    imagePath: '/src/assets/images/concept_personal_portfolio_1796920601956.jpg',
+    imageAlt: 'Concept preview of a minimalist product designer personal portfolio website',
+    recommendedService: 'Website Design',
+    highlights: [
+      'Clean numbered 01–04 selected works showcase grid',
+      'Minimalist top navigation with immediate contact path',
+      'High-contrast dark canvas spotlighting product work',
+    ],
+    scopeNote: 'Concept Project — Designed to showcase executive personal brand positioning.',
   },
 ];
 
@@ -245,45 +330,58 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'starter',
-    name: 'Starter',
-    audience: 'For individuals and small businesses.',
-    description:
-      'A focused digital foundation designed to establish a credible online presence quickly and cleanly.',
-    defaultService: 'Landing Page Design',
+    name: 'Starter Package',
+    audience: 'For individuals, personal brands and small businesses.',
+    priceDisplay: 'Get a Custom Quote',
+    priceSubtext: 'Pricing depends on project requirements',
+    defaultService: 'Website Design',
+    ctaLabel: 'Get Started',
     includes: [
-      'Custom responsive single-page or focused site',
-      'Clean UI/UX aligned with your brand identity',
-      'Core on-page SEO structure & metadata',
-      'Validated contact or lead-capture form',
+      'Professional website design',
+      'Up to 5 pages',
+      'Responsive mobile-friendly layout',
+      'Basic SEO setup',
+      'Contact form integration',
+      'Basic performance optimization',
     ],
   },
   {
     id: 'professional',
-    name: 'Professional',
-    audience: 'For growing businesses.',
-    description:
-      'Comprehensive multi-section or multi-page architecture engineered for conversion, brand depth, and scale.',
+    name: 'Professional Package',
+    audience: 'For growing businesses and established brands.',
+    priceDisplay: 'Get a Custom Quote',
+    priceSubtext: 'Pricing depends on project requirements',
+    badge: 'Recommended',
     featured: true,
-    defaultService: 'Website Design',
+    defaultService: 'UI/UX Design',
+    ctaLabel: 'Choose Professional',
     includes: [
-      'Bespoke design system and interactive components',
-      'Performance-optimized frontend architecture',
-      'Tailored conversion funnels and content structure',
-      'Cross-browser testing and launch optimization',
+      'Custom UI/UX design',
+      'Up to 10 pages',
+      'Responsive development',
+      'Advanced SEO setup',
+      'Contact and inquiry form integration',
+      'Performance optimization',
+      'Social media integration',
+      'Basic analytics integration',
     ],
   },
   {
     id: 'custom',
-    name: 'Custom',
+    name: 'Custom Package',
     audience: 'For businesses with unique requirements.',
-    description:
-      'End-to-end design and engineering tailored for specialized web apps, e-commerce, or complex integrations.',
+    priceDisplay: "Let's Discuss Your Budget",
+    priceSubtext: 'Pricing depends on project requirements',
     defaultService: 'Website Development',
+    ctaLabel: 'Discuss Your Project',
     includes: [
-      'Custom e-commerce or web application workflows',
-      'Bespoke UI/UX architecture and design tokens',
-      'Third-party API and backend integration readiness',
-      'Dedicated technical scoping and support plan',
+      'Fully customized website solution',
+      'Custom UI/UX design',
+      'Advanced functionality',
+      'Third-party API integration',
+      'E-commerce or dashboard features if required',
+      'Advanced performance optimization',
+      'Ongoing maintenance options',
     ],
   },
 ];

@@ -23,7 +23,7 @@ export function BrandLogo({ logoSrc, className = '' }: BrandLogoProps) {
 
   return (
     <span
-      className={`font-display text-lg sm:text-xl font-bold tracking-[0.16em] text-white whitespace-nowrap shrink-0 select-none ${className}`}
+      className={`font-display text-lg sm:text-xl font-bold tracking-[0.16em] text-[#111827] dark:text-white whitespace-nowrap shrink-0 select-none transition-colors duration-200 ${className}`}
     >
       NAVAYORA
     </span>
