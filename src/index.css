@@ -147,6 +147,56 @@
   animation: orbitalPrecess 14s ease-in-out infinite;
 }
 
+@keyframes servicesAmbientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+@keyframes servicesGradientDrift {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes servicesParticleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: var(--p-opacity-min, 0.25);
+  }
+  50% {
+    transform: translate3d(6px, -16px, 0);
+    opacity: var(--p-opacity-max, 0.45);
+  }
+}
+
+.animate-services-ambient {
+  animation: servicesAmbientFloat 18s ease-in-out infinite;
+}
+
+.animate-services-gradient {
+  animation: servicesGradientDrift 14s ease-in-out infinite;
+}
+
+.animate-services-particle {
+  animation: servicesParticleFloat var(--p-duration, 12s) ease-in-out var(--p-delay, 0s) infinite;
+}
+
+.services-gradient-border {
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -158,7 +208,10 @@
   .animate-orbit-ccw-med,
   .animate-orbit-cw-slow,
   .animate-sphere-float,
-  .animate-orbital-precess {
+  .animate-orbital-precess,
+  .animate-services-ambient,
+  .animate-services-gradient,
+  .animate-services-particle {
     animation: none;
   }
 }
